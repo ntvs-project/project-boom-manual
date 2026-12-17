@@ -1,0 +1,96 @@
+% =======================================================================
+% Packages
+% =======================================================================
+\usepackage[margin=1in]{geometry}
+\usepackage[fontsize=14pt]{fontsize}
+\usepackage{lmodern}
+\usepackage{fontspec}
+\usepackage{xfp}
+\usepackage{xeCJK}
+
+% =======================================================================
+% Fonts
+% =======================================================================
+\setmainfont{Noto Sans}
+% \newfontfamily\unittextfont{Latin Modern Roman}
+\newfontfamily\unittextfont{LMRoman10}
+\DeclareMathAlphabet{\latexroman}{OT1}{cmr}{m}{n}
+\setCJKmainfont[
+  Path=\assetdir../,
+  BoldFont=jf-openhuninn-1.1.ttf,
+  BoldFeatures={FakeBold=3.5},
+  ItalicFont=jf-openhuninn-1.1.ttf,
+  ItalicFeatures={FakeSlant=0.2}
+]{jf-openhuninn-1.1.ttf}
+\setCJKsansfont[
+  Path=\assetdir../,
+  BoldFont=jf-openhuninn-1.1.ttf,
+  BoldFeatures={FakeBold=3.5},
+  ItalicFont=jf-openhuninn-1.1.ttf,
+  ItalicFeatures={FakeSlant=0.2}
+]{jf-openhuninn-1.1.ttf}
+\setCJKmonofont{Noto Sans Mono CJK TC}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{siunitx}
+\usepackage{mathrsfs}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127 }
+\DeclareFontShape{U}{rsfs}{m}{n}{%
+  <5> <6> rsfs5
+  <7> rsfs7
+  <8> <9> <10> <10.95> <12> <14.4> <17.28> <20.16> <20.74> <24.88> rsfs10
+}{}
+\usepackage{tocloft}
+\definecolor{primary}{HTML}{365FBA}
+\definecolor{softred}{HTML}{C74650}
+\definecolor{softgreen}{HTML}{32864D}
+\definecolor{softblue}{HTML}{365FBA}
+\definecolor{softyellow}{HTML}{E3BE4B}
+\usepackage[colorlinks=true,linkcolor=primary,hyperfootnotes=true]{hyperref}
+\renewcommand{\theHfootnote}{\thepage.\arabic{footnote}}
+\let\originalfootnotemark\footnotemark
+\let\originalfootnotetext\footnotetext
+\RenewDocumentCommand{\footnotemark}{o}{%
+  \IfNoValueTF{#1}
+    {\originalfootnotemark}
+    {\hyperlink{manual-footnote-\thepage-#1}{\originalfootnotemark[#1]}}%
+}
+\RenewDocumentCommand{\footnotetext}{o m}{%
+  \IfNoValueTF{#1}
+    {\originalfootnotetext{#2}}
+    {\originalfootnotetext[#1]{\hypertarget{manual-footnote-\thepage-#1}{}#2}}%
+}
+\makeatletter
+\renewcommand{\@makefntext}[1]{%
+  \parindent 1em
+  \noindent
+  \hb@xt@1.8em{\hss\@makefnmark}%
+  \hspace{0.35em}#1%
+}
+\makeatother
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\renewcommand{\contentsname}{目錄}
+\renewcommand{\cftsecfont}{\sffamily\bfseries}
+\renewcommand{\cftsecpagefont}{\sffamily\color{gray}}
+\renewcommand{\cftsecleader}{\cftdotfill{1}}
+\setlength{\cftbeforesecskip}{0.8em}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{0pt}
+
+\makeatletter
+\newcommand{\manualtableofcontents}{%
+  \hypertarget{manual-toc}{}%
+  \begin{center}
+    {\Huge\sffamily\bfseries 目錄\par}
+  \end{center}
+  \vspace{0.4em}
+  \noindent\makebox[\textwidth][c]{\color{black}\rule{\textwidth}{0.5pt}}
+  \vspace{1.2em}
+  \@starttoc{toc}%
+}
+\makeatother

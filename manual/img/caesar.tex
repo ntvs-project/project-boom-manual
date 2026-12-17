@@ -1,0 +1,21 @@
+\begin{tikzpicture}[
+  x=0.26cm,
+  y=0.65cm,
+  >=stealth,
+  letter/.style={font=\scriptsize, text width=1em, align=center, inner sep=0pt}
+]
+  \definecolor{primary}{HTML}{5974B1}
+  \def\letters{A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}
+  \def\rightshift{C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,A,B}
+
+  \begin{scope}
+    \foreach \letter [count=\i from 0] in \letters {
+      \node[letter] at (\i,1) {\letter};
+    }
+    \foreach \letter [count=\i from 0] in \rightshift {
+      \node[letter] at (\i,-1) {\letter};
+    }
+    \draw[primary,->,thick] (13,0.65) -- (13,-0.55);
+    \node[primary,font=\scriptsize] at (14.2,0) {$+2$};
+  \end{scope}
+\end{tikzpicture}

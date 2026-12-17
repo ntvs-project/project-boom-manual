@@ -1,0 +1,120 @@
+\begin{tikzpicture}[
+  x=0.46cm,
+  y=0.95cm,
+  letter/.style={
+    draw,
+    circle,
+    minimum size=4.6mm,
+    inner sep=0pt,
+    font=\sffamily\scriptsize
+  },
+  digit/.style={
+    draw,
+    rounded corners=1.5pt,
+    minimum size=4.6mm,
+    inner sep=0pt,
+    font=\sffamily\scriptsize\bfseries
+  },
+  ghost/.style={coordinate},
+  branch/.style={line width=0.45pt},
+  dotted/.style={dash pattern=on 0pt off 5pt, line cap=round, line width=2pt}
+]
+  % Each level is a complete binary row. Moving left adds a dot;
+  % moving right adds a dash.
+  \newcommand{\morsenode}[5][]{%
+    \pgfmathsetmacro{\morsex}{(2*(#4)+1-pow(2,#3))*pow(2,4-#3)}%
+    \node[#1] (#2) at (\morsex,-#3) {#5};%
+  }
+
+  % \node[font=\sffamily\small] at (0,0.8)
+  %   {每層向左為短（$\bullet$），向右為長（$-$）};
+
+  \morsenode[letter,fill=black]{root}{0}{0}{}
+
+  \morsenode[letter]{E}{1}{0}{E}
+  \morsenode[letter]{T}{1}{1}{T}
+
+  \morsenode[letter]{I}{2}{0}{I}
+  \morsenode[letter]{A}{2}{1}{A}
+  \morsenode[letter]{N}{2}{2}{N}
+  \morsenode[letter]{M}{2}{3}{M}
+
+  \morsenode[letter]{S}{3}{0}{S}
+  \morsenode[letter]{U}{3}{1}{U}
+  \morsenode[letter]{R}{3}{2}{R}
+  \morsenode[letter]{W}{3}{3}{W}
+  \morsenode[letter]{D}{3}{4}{D}
+  \morsenode[letter]{K}{3}{5}{K}
+  \morsenode[letter]{G}{3}{6}{G}
+  \morsenode[letter]{O}{3}{7}{O}
+
+  \morsenode[letter]{H}{4}{0}{H}
+  \morsenode[letter]{V}{4}{1}{V}
+  \morsenode[letter]{F}{4}{2}{F}
+  \morsenode[ghost]{twoParent}{4}{3}{}
+  \morsenode[letter]{L}{4}{4}{L}
+  \morsenode[ghost]{rBlank}{4}{5}{}
+  \morsenode[letter]{P}{4}{6}{P}
+  \morsenode[letter]{J}{4}{7}{J}
+  \morsenode[letter]{B}{4}{8}{B}
+  \morsenode[letter]{X}{4}{9}{X}
+  \morsenode[letter]{C}{4}{10}{C}
+  \morsenode[letter]{Y}{4}{11}{Y}
+  \morsenode[letter]{Z}{4}{12}{Z}
+  \morsenode[letter]{Q}{4}{13}{Q}
+  \morsenode[ghost]{eightParent}{4}{14}{}
+  \morsenode[ghost]{zeroParent}{4}{15}{}
+
+  % \morsenode[digit,xshift=-0.08cm]{five}{5}{0}{5}
+  % \morsenode[digit,xshift=0.08cm]{four}{5}{1}{4}
+  % \morsenode[digit]{three}{5}{3}{3}
+  % \morsenode[digit]{two}{5}{7}{2}
+  % \morsenode[digit,xshift=-0.08cm]{one}{5}{15}{1}
+  % \morsenode[digit,xshift=0.08cm]{six}{5}{16}{6}
+  % \morsenode[digit]{seven}{5}{24}{7}
+  % \morsenode[digit]{eight}{5}{28}{8}
+  % \morsenode[digit,xshift=-0.08cm]{nine}{5}{30}{9}
+  % \morsenode[digit,xshift=0.08cm]{zero}{5}{31}{0}
+
+  \draw[branch,dotted,line cap=round] (root) -- (E);
+  \draw[branch,dash pattern=on 6pt off 3pt] (root) -- (T);
+  \draw[branch,dotted,line cap=round] (E) -- (I);
+  \draw[branch,dash pattern=on 6pt off 3pt] (E) -- (A);
+  \draw[branch,dotted,line cap=round] (T) -- (N);
+  \draw[branch,dash pattern=on 6pt off 3pt] (T) -- (M);
+  \draw[branch,dotted,line cap=round] (I) -- (S);
+  \draw[branch,dash pattern=on 6pt off 3pt] (I) -- (U);
+  \draw[branch,dotted,line cap=round] (A) -- (R);
+  \draw[branch,dash pattern=on 6pt off 3pt] (A) -- (W);
+  \draw[branch,dotted,line cap=round] (N) -- (D);
+  \draw[branch,dash pattern=on 6pt off 3pt] (N) -- (K);
+  \draw[branch,dotted,line cap=round] (M) -- (G);
+  \draw[branch,dash pattern=on 6pt off 3pt] (M) -- (O);
+  \draw[branch,dotted,line cap=round] (S) -- (H);
+  \draw[branch,dash pattern=on 6pt off 3pt] (S) -- (V);
+  \draw[branch,dotted,line cap=round] (U) -- (F);
+  % \draw[branch,dash pattern=on 6pt off 3pt] (U) -- (twoParent);
+  \draw[branch,dotted,line cap=round] (R) -- (L);
+  % \draw[branch,dash pattern=on 6pt off 3pt] (R) -- (rBlank);
+  \draw[branch,dotted,line cap=round] (W) -- (P);
+  \draw[branch,dash pattern=on 6pt off 3pt] (W) -- (J);
+  \draw[branch,dotted,line cap=round] (D) -- (B);
+  \draw[branch,dash pattern=on 6pt off 3pt] (D) -- (X);
+  \draw[branch,dotted,line cap=round] (K) -- (C);
+  \draw[branch,dash pattern=on 6pt off 3pt] (K) -- (Y);
+  \draw[branch,dotted,line cap=round] (G) -- (Z);
+  \draw[branch,dash pattern=on 6pt off 3pt] (G) -- (Q);
+  % \draw[branch,dotted,line cap=round] (O) -- (eightParent);
+  % \draw[branch,dash pattern=on 6pt off 3pt] (O) -- (zeroParent);
+
+  % \draw[branch,dotted,line cap=round] (H) -- (five);
+  % \draw[branch,dash pattern=on 6pt off 3pt] (H) -- (four);
+  % \draw[branch,dash pattern=on 6pt off 3pt] (V) -- (three);
+  % \draw[branch,dash pattern=on 6pt off 3pt] (twoParent) -- (two);
+  % \draw[branch,dash pattern=on 6pt off 3pt] (J) -- (one);
+  % \draw[branch,dotted,line cap=round] (B) -- (six);
+  % \draw[branch,dotted,line cap=round] (Z) -- (seven);
+  % \draw[branch,dotted,line cap=round] (eightParent) -- (eight);
+  % \draw[branch,dotted,line cap=round] (zeroParent) -- (nine);
+  % \draw[branch,dash pattern=on 6pt off 3pt] (zeroParent) -- (zero);
+\end{tikzpicture}

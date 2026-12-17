@@ -1,0 +1,570 @@
+% !TEX program = xelatex
+
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage{circuitikz}
+% =======================================================================
+% Asset paths
+% =======================================================================
+\IfFileExists{style/preamble.tex}{%
+  \newcommand{\imgdir}{img/}%
+  \newcommand{\tabledir}{table/}%
+  \newcommand{\styledir}{style/}%
+  \newcommand{\assetdir}{../assets/}%
+}{
+  \newcommand{\imgdir}{manual/img/}%
+  \newcommand{\tabledir}{manual/table/}%
+  \newcommand{\styledir}{manual/style/}%
+  \newcommand{\assetdir}{assets/}%
+}
+
+\input{\styledir preamble.tex}
+\input{\styledir commands.tex}
+
+% =======================================================================
+% Document
+% =======================================================================
+\begin{document}
+
+\setlength{\parindent}{0em}
+\renewcommand{\thefootnote}{(\arabic{footnote})}
+
+% -----------------------------------------------------------------------------
+% Title page
+% -----------------------------------------------------------------------------
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{\fill}
+  \includegraphics[width=0.35\textwidth]{\assetdir logo_colourful.png}
+
+  \vspace{1em}
+  {\Huge \textbf{Project BOOM}\par}
+  \vspace{1.2cm}
+  {\Large 拆彈手冊\par}
+  \vfill
+\end{titlepage}
+
+% -----------------------------------------------------------------------------
+% Running headers
+% -----------------------------------------------------------------------------
+\input{\styledir page_style.tex}
+% \fancyhead[L]{\hspace{-0.55in}\raisebox{0.16in}[0pt][0pt]{\textcolor{gray}{孩子，你炸了！(菜鳥版)}}}
+
+% =======================================================================
+% Front matter
+% =======================================================================
+
+% -----------------------------------------------------------------------------
+% Welcome
+% -----------------------------------------------------------------------------
+\newpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+\thispagestyle{plain}
+
+\vspace*{\fill}
+
+\begin{center}
+  有個炸彈客在全世界放置炸彈。 \\
+  沒有人知道他的身份，只知道他似乎是資訊領域的人才。 \\
+  許多拆彈專家都消失在他手下。 \\
+  因此所有的拆彈專家一起啟動了 Project BOOM \\
+  專門撰寫拆彈手冊。 \\
+
+  \vspace{1em}
+
+  當你看著這本手冊的時候已經時間不多了， \\
+  記住：\textbf{差之毫釐、謬以千里}
+\end{center}
+
+\vfill
+
+% -----------------------------------------------------------------------------
+% Table of content
+% -----------------------------------------------------------------------------
+\newpage
+\thispagestyle{plain}
+\begingroup
+  \hypersetup{linkcolor=black}
+  \manualtableofcontents
+\endgroup
+
+\vfill
+
+\begin{center}
+  \resizebox{0.6\textwidth}{!}{\input{\imgdir bomb.tex}}
+\end{center}
+
+\vfill
+
+% -----------------------------------------------------------------------------
+% How to play
+% -----------------------------------------------------------------------------
+\newpage
+\phantomsection
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\addcontentsline{toc}{section}{炸彈組成}
+\addtocontents{toc}{\protect\vspace{0.6em}}
+\section*{\hyperlink{manual-toc}{\textcolor{black}{炸彈組成}}}
+
+% \begin{center}
+%   \input{\imgdir bomb.tex}
+% \end{center}
+
+\subsection*{模組}
+炸彈包含數個模組與一個主板。
+主板上有\textbf{計時器}、三個紅色\textbf{失誤指示燈}和一組黃藍\textbf{特殊指示燈}。
+每個模組都有一個綠色\textbf{狀態指示燈}。
+
+\subsection*{失誤指示燈}
+炸彈有一個特殊的機關，只要在拆炸彈的時候做錯一點事情就會觸發它，累積三次炸彈就會爆炸。
+每觸發一次機關，計時器下方的三個紅色失誤指示燈就會多亮一個。
+
+\subsection*{特殊指示燈 \indicatorlights{1}{1}}
+炸彈的主板有黃色與藍色的特殊指示燈，會加裝在計時器附近，它們會影響模組的運作方式。
+
+\subsection*{拆彈反饋}
+當模組被成功解開時，該模組的綠色\textbf{狀態指示燈}會亮起。
+如果操作錯誤，則會亮起一個紅色\textbf{失誤指示燈}。
+
+\subsection*{勝負條件}
+當所有綠色\textbf{狀態指示燈}全部亮起：恭喜，你成功\textbf{拆除}了炸彈！\\
+當三個紅色\textbf{失誤指示燈}全部亮起：恭喜，你成功\textbf{引爆}了炸彈！
+
+\vfill
+
+\begin{center}
+  \input{\imgdir indicators_zh.tex}
+\end{center}
+
+\vfill
+
+% =======================================================================
+% Module manual
+% =======================================================================
+
+% -----------------------------------------------------------------------------
+% Folour
+% -----------------------------------------------------------------------------
+\newpage
+
+\moduleTitle[][1.3][-0.1cm]{四色按鈕}{0}{0}
+
+在本模組中，
+會有四顆 LED，
+各自依固定順序循環切換顏色。
+顏色一共有\textcolor{softred}{紅}、\textcolor{softgreen}{綠}、\textcolor{softblue}{藍}三種。
+每顆 LED 下方都會有一個與之相對應的按鈕，
+按下後 LED 會停止切換；再次按下則會恢復循環切換。
+玩家必須在正確的時機按下按鈕，讓 LED 停在正確的顏色上。
+
+當四顆 LED 全部停止後，若有任何一顆 LED 顯示錯誤的顏色，將\textbf{觸發機關}。
+
+\vspace{1em}
+\textbf{Hint：}每個 LED 切換顏色的順序都是固定的，請仔細觀察後再下手。
+
+\vspace{3em}
+{
+  \centering
+  \subsection*{特殊指示燈及 LED 停止顏色對照表}
+}
+\input{\tabledir folour.tex}
+
+% \newpage
+% \markright{四色按鈕}
+
+% \moduleExplanation{四色按鈕}
+
+% \subsection*{導覽模組：}
+
+% -----------------------------------------------------------------------------
+% Bycr
+% -----------------------------------------------------------------------------
+\newpage
+\moduleTitle[grey-module][1.3][-0.1cm]{格雷密碼}{2}{0}
+
+\textit{在其它所有模組都解開後，此模組才會啟用。}
+
+\vspace{1em}
+
+在本模組中，
+蜂鳴器會發出一串\textbf{長}與\textbf{短}的密碼。
+長聲代表 \texttt{1};短聲代表 \texttt{0}。
+請依照以下說明將密碼解出得到明文，並使用按鈕輸入\footnotemark[1]。
+白色 LED 亮起的數量代表明文的位元數。
+每輸入一個位元，對應的 LED 就會變為靛色。
+
+當輸入完成後，如果任何一位元的輸入有錯誤將\textbf{觸發機關}。
+
+\vspace*{1em}
+\textbf{Hint：}長按需按住按鈕直到 LED 變為靛色再放開，否則將被視為短按。
+% \vspace*{1em}
+
+\begin{itemize}
+  \item 若特殊指示燈為 \indicatorlights{0}{0} 或 \indicatorlights{1}{1}，則此為\hyperlink{caesar-module}{凱撒密碼}模組。
+  \item 若特殊指示燈為 \indicatorlights{1}{0}，則該數值為\textbf{二進位}。請將它轉換成\textbf{格雷碼}。
+  \item 若特殊指示燈為 \indicatorlights{0}{1}，則該數值為\textbf{格雷碼}。請將它轉換成\textbf{二進位}。
+\end{itemize}
+
+\begingroup
+\begin{center}
+
+\vfill
+
+\manualInfoBox
+  {%
+    \indicatorlights{1}{0}
+
+    \shortstack{\textbf{二進制轉格雷碼}}
+  }
+  {%
+    由左至右，第一位元保持不變；其餘每一位元將\textbf{未}轉換的前一位元與目前位元做 XOR\footnotemark[2]。\par
+    \vspace{0.4em}
+    {\centering\scalebox{0.72}{\input{\imgdir b2g.tex}}\par}
+  }
+
+\vspace{1em}
+
+\manualInfoBox
+  {%
+    \indicatorlights{0}{1}
+
+    \shortstack{\textbf{格雷碼轉二進制}}
+  }
+  {%
+    由左至右，第一位元保持不變；其餘每一位元將\textbf{已}轉換的前一位元與目前位元做 XOR\footnotemark[2]。\par
+    \vspace{1.5em}
+    {\centering\scalebox{0.72}{\input{\imgdir g2b.tex}}\par}
+  }
+
+\end{center}
+
+\vfill
+
+\footnotetext[1]{長按為 1；短按為 0}
+\footnotetext[2]{XOR：相同為 0；不同為 1}
+\endgroup
+
+\newpage
+\moduleTitle[caesar-module][1.3][-0.1cm]{凱撒密碼}{2}{0}
+
+\textit{在其它所有模組都解開後，此模組才會啟用。}
+
+\vspace{1em}
+
+在本模組中，
+蜂鳴器會發出一串\textbf{高}與\textbf{低}、\textbf{長}與\textbf{短}的密碼。
+高音為一個摩斯電碼表示的英文字母；低音為一個三位元的二進制數字\footnotemark[1]。
+請依照以下說明將英文字母進行移位得到明文，並使用按鈕輸入明文的摩斯電碼。
+白色 LED 亮起的數量代表明文的位元數；每輸入一個位元，對應的 LED 就會變為靛色。
+
+當輸入完成後，如果輸入的明文錯誤將\textbf{觸發機關}。
+
+\vspace*{1em}
+\textbf{Hint：}長按需按住按鈕直到 LED 變為靛色再放開，否則將被視為短按。
+% \vspace*{1em}
+
+\begin{itemize}
+  \item 若特殊指示燈為 \indicatorlights{1}{0} 或 \indicatorlights{0}{1}，則此為\hyperlink{grey-module}{格雷密碼}模組。
+  \item 若特殊指示燈為 \indicatorlights{0}{0} 則請將字母左移。
+  \item 若特殊指示燈為 \indicatorlights{1}{1} 則請將字母右移。
+\end{itemize}
+
+\vfill
+
+\begin{center}
+\manualInfoBox
+  {\shortstack{\textbf{摩斯電碼} \\ \textbf{解碼圖}}}
+  {%
+    \vspace*{0.5em}
+    {\centering 向左為\textbf{短}，向右為\textbf{長}\par}
+
+    \vspace{1em}
+    {\centering\resizebox{0.8\linewidth}{!}{\input{\imgdir morse_tree.tex}}\par}
+    \vspace*{0.5em}
+  }
+\end{center}
+
+\begin{center}
+\manualInfoBox
+  {\shortstack{\textbf{凱薩密碼}\\\textbf{解碼教學}}}
+  {%
+    從收到的字母出發，向指定方向移動相應的格數，即可得到明文。
+
+    例如：收到字母 N 和數字 2，且特殊指示燈為 \indicatorlights{1}{1}。
+    則向右移動 2 格：N$\rightarrow$O$\rightarrow$P，明文即為 P。
+
+    \vspace{1em}
+    {\centering\scalebox{0.8}{\input{\imgdir caesar.tex}}\par}
+    \vspace{0.5em}
+  }
+\end{center}
+
+\vfill
+
+\footnotetext[1]{此時\textbf{長}聲為 \texttt{1}; \textbf{短}聲為 \texttt{0}}
+
+\newpage
+\markright{複雜密碼}
+
+\moduleExplanation{複雜密碼}
+
+\subsection*{格雷碼}
+
+格雷碼是一種特殊的二進制編碼方式，其主要特性為\textbf{兩相鄰數值間只有一個位元的變化}。
+相較於傳統二進制碼，格雷碼能減少數值轉換時多個位元同時改變造成的讀取錯誤風險，因此也被稱為\textbf{最小差異碼}。
+格雷碼至今仍廣泛運用在數位電路以及電子系統中：
+
+\begin{enumerate}
+  \item \textbf{電報編碼：}格雷碼可用來表示電報訊號的狀態。相鄰狀態只改變一個位元，能減少訊號切換時因位元不同步而誤讀的情況。
+  \item \textbf{旋轉編碼器：}旋轉編碼器可用格雷碼記錄轉軸角度或旋鈕位置。轉軸轉到相鄰位置時只改變一個位元，因此在位置切換時較不容易讀錯。
+  \item \textbf{卡諾圖：}卡諾圖依格雷碼排列欄與列，使相鄰格子只差一個變數。合併相鄰的 1 時，可消去這個變動的變數，讓布林式更精簡。
+\end{enumerate}
+
+\subsection*{摩斯電碼}
+
+摩斯電碼以\textbf{短訊號}和\textbf{長訊號}的組合表示字母、數字及符號。
+訊號可用聲音、燈光或無線電傳送，接收者依序辨認訊號的長短即可解讀訊息。
+現今，摩斯電碼仍是業餘無線電的一種通訊方式。
+由於所需設備簡單，即使訊號微弱或傳播條件不佳，也能用來傳遞訊息，因此無線電愛好者至今仍以它聯絡。
+
+\subsection*{凱薩密碼}
+
+凱薩密碼是一種古代使用的\textbf{替換式加密}方式。
+其原理是將明文中的每個英文字母，按照固定的位移量替換成另一個字母。
+使用者之間需要使用相應的\textbf{位移量}解碼，即可將密文解碼成明文。
+但由於凱薩密碼太容易被破解，於是現代幾乎不再使用於重要資訊上。
+
+% -----------------------------------------------------------------------------
+% Trislation
+% -----------------------------------------------------------------------------
+\newpage
+
+\moduleTitle[][1.5]{三角翻譯}{0}{1}
+
+在本模組中，
+會有兩行七段顯示器，第一行顯示一題三角函數的題目; 第二行顯示等號，等號後面要輸入答案。
+玩家須根據表格找出正確答案，並用鍵盤輸入答案。確認無誤後按下 \keyboardKey{\#} 送出。
+
+\vspace{0.5em}
+
+若答案正確，第一行則會變成有空一格的英文單字。
+玩家須依照前後字母猜出正確的字母，並且用鍵盤上的 \keyboardKey{A}\,\keyboardKey{B}\,\keyboardKey{C}\,\keyboardKey{D} 輸入。
+確認無誤後按下 \keyboardKey{\#} 送出。
+
+\vspace{0.5em}
+
+一共有 \textbf{3} 組題目。 \\
+若按下 \keyboardKey{\#} 送出後輸入的答案有錯誤將\textbf{觸發機關}。 \\
+若在不對的時機按下 \keyboardKey{A}\,\keyboardKey{B}\,\keyboardKey{C}\,\keyboardKey{D} 將\textbf{觸發機關}。 \\
+若在不對的時機按下 \keyboardKey{0}\,\~{}\,\keyboardKey{9} 將\textbf{觸發機關}。
+
+\vspace*{1em}
+\textbf{Hint：}按下\ \keyboardKey{\raisebox{-0.4ex}{*}}\ 即可刪除目前的數字或字母。
+
+\vspace{1em}
+
+\noindent\input{\tabledir trislator.tex}
+
+\newpage
+
+\moduleExplanation{三角翻譯}
+
+\subsection*{三角函數}
+
+三角函數是數學中用來描述角度與三角形各邊之間關係的概念，最早用於三角形的計算。
+最基本的三種三角函數為\textbf{正弦} $\sin$、\textbf{餘弦} $\cos$ 和\textbf{正切} $\tan$。
+三角函數不只可以用來計算三角形的邊長和角度，也廣泛應用於物理、電學以及建築等領域。
+
+\begin{enumerate}
+  \item \textbf{建築}：可以用來計算建築物的高度、屋頂的斜度以及道路的坡度。
+  \item \textbf{物理學}：常用於描述物體的運動以及聲音、光波等週期性現象。
+  \item \textbf{電學}：正弦與餘弦函數可用來描述交流電壓與電流隨時間的週期變化。
+\end{enumerate}
+
+三角函數可利用以下關係化簡：
+\begin{itemize}
+  \item \textbf{同界角：}角度相差 $360^\circ k$（$k$ 為整數）時，三角函數值及正負號皆相同。\\
+  例如，$\sin731^\circ=\sin11^\circ$。
+  \item \textbf{餘角關係：}$\cos\theta=\sin(90^\circ-\theta)$；$\cot\theta=\tan(90^\circ-\theta)$；$\csc\theta=\sec(90^\circ-\theta)$。\\
+  例如，$\cos87^\circ=\sin3^\circ$。
+  \item \textbf{誘導公式：}\textbf{同界角：}角度相差 $90^\circ k$（$k$ 為奇數）時，三角函數值相同。\\ 但正負號需利用基準角與象限判斷。\\
+  例如，$-\cos108^\circ=\sin18^\circ$。
+
+\end{itemize}
+
+\subsection*{英文字彙}
+
+在臺灣，教育部的高中英語文課綱將字彙分為\textbf{應用字彙}和\textbf{認識字彙}。
+
+學生必須瞭解\textbf{應用字彙}的字義、讀音，會拼寫並可以靈活運用；
+而\textbf{認識字彙}則只需要瞭解字義與讀音即可。
+
+普通型高中教材以常用 4,500 字為選字參考；
+技術型高中教材則以常用 3,500 字為選字參考。
+
+另外大學入學考試中心也編訂了\textbf{高中英文參考詞彙表}，
+合計約 6,000 個字彙，作為大學入學考試命題及高中英語教學的參考。
+
+% -----------------------------------------------------------------------------
+% Resonance
+% -----------------------------------------------------------------------------
+\newpage
+
+\moduleTitle[][1.2]{頻率調變}{1}{1}
+
+在本模組中，
+有 \knob{f}、\knob{L}、\knob{C}、\knob{R} 四個旋鈕，
+分別代表\textbf{頻率}、\textbf{電感}、\textbf{電容}、\textbf{電阻}。
+有一塊螢幕，上面有一個RLC諧振電路，元件的數值會隨著旋鈕改變。
+在螢幕旁有一個指示條標示現在的頻率。
+在左右兩側有兩顆粉色 LED 以不同的頻率閃爍。
+接下來你需要對照\hyperlink{resonance-table}{下一頁}的表格\textbf{依序}完成下列步驟：
+
+\begin{enumerate}
+  \item 轉動 \knob{f} ，直到兩顆紫色 LED 的閃爍頻率一樣，即達成諧振。
+  \item 由上而下數指示條，亮起位置對應的序號為應使用的資料組別。
+  \item 轉動 \knob{L} 和 \knob{C}，使螢幕上的數字與表格上的數值一致。
+  \item 依照 \indicatorlights{1}{1}，對照表格判斷該用哪組電阻。
+  \item 轉動 \knob{R}，使其與表格上的數值一樣。
+\end{enumerate}
+
+\vspace{1em}
+
+請注意，因為頻率的調整造成此模組的穩定性不佳，請小心操作。 \\
+如未按照步驟操作將\textbf{觸發機關}。
+
+\vspace{1em}
+
+\begin{center}
+\manualInfoBox
+  {\textbf{電路圖}}
+  {%
+    \centering
+    \vspace*{1em}
+    \begin{circuitikz}[american, scale=0.8, transform shape]
+      \draw
+      (0, 0)
+      to[R, l=R 電阻] (5, 0)
+      to[C, l=C 電容] (5, -2.5)
+      to[L, l=L 電感] (5, -5)
+      to[short] (0, -5)
+      (0, 0) to[sV, l_=E 電壓源] (0, -5)
+      node[ground]{}
+      ;
+    \end{circuitikz}%
+    \vspace*{1em}
+  }
+\end{center}
+
+\vfill
+
+\newpage
+\vspace*{\fill}
+
+\subsection*{\hypertarget{resonance-table}{表格}} 
+
+\begin{center}
+  \resizebox{\linewidth}{!}{%
+    \input{\tabledir resonance.tex}%
+  }
+\end{center}
+
+\vfill
+
+\subsection*{公式}
+
+\begingroup
+\Large
+\begin{gather*}
+  \omega = 2\pi f \\
+  \begin{aligned}
+    X_L &= \omega L &\qquad L &= \frac{X_L}{\omega}, \\
+    X_C &= \frac{1}{\omega C} & C &= \frac{1}{\omega X_C}.
+  \end{aligned} \\
+  \textnormal{當諧振時：}\quad X_L = X_C
+\end{gather*}
+\endgroup
+
+\vfill
+
+\newpage
+
+\moduleExplanation{頻率調變}
+
+\subsection*{諧振電路}
+
+RLC諧振電路是包含一個電阻 \textbf{R} 、 一個電感 \textbf{L} 和一個電容 \textbf{C} 連接在一起的電路。
+當電路中的\textbf{感抗}與\textbf{容抗}大小相等時，電路會產生\textbf{諧振}。
+諧振電路在生活中也有許多實際應用：
+
+\begin{enumerate}
+  \item \textbf{無線電}：調整收音機 RLC 電路的共振頻率，使其對目標電台的訊號反應較強，即可選台。
+  \item \textbf{無線充電}：發射與接收線圈透過變化磁場傳遞能量；將兩側電路調諧至相同共振頻率，可提升傳輸效率。
+  \item \textbf{核磁共振成像}：射頻線圈調諧至適當頻率後，激發強磁場中的氫原子核，再接收其釋放的訊號來重建影像。
+\end{enumerate}
+
+\subsection*{符號定義}
+
+\begin{itemize}
+  \item \textbf{$f$、$f_0$、$\omega$} \\
+        $f$ 是訊號頻率（赫茲，$\mathrm{Hz}$），$f_0$ 是共振頻率（赫茲，$\mathrm{Hz}$）； \\
+        $\omega=2\pi f$ 是角頻率（每秒弧度，$\mathrm{rad/s}$）。 \\
+        理想串聯 RLC 電路的共振頻率為 $f_0=\frac{1}{2\pi\sqrt{LC}}$。
+  \item \textbf{$R$、$L$、$C$} \\
+        分別是電阻（歐姆，$\Omega$）、電感（亨利，$\mathrm{H}$）與電容（法拉，$\mathrm{F}$）。
+  \item \textbf{$X_L$、$X_C$、$X$} \\
+        $X_L=\omega L$ 是感抗（歐姆，$\Omega$），$X_C=\frac{1}{\omega C}$ 是容抗（歐姆，$\Omega$）。 \\
+        總電抗為 $X=X_L-X_C$。共振時 $X_L=X_C$，因此總電抗 $X=0$。
+  \item \textbf{$Z$} \\
+        阻抗（歐姆，$\Omega$），表示電路對交流電的總阻礙； \\
+        串聯 RLC 電路的阻抗為 $Z=R+j(X_L-X_C)$。 \\
+        諧振時因 $X_L-X_C=0$，所以 $Z=R$。
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+% Tros
+% -----------------------------------------------------------------------------
+\newpage 
+
+\moduleTitle{資料排序}{2}{1}
+
+在本模組中，
+你會看到一個七段顯示器、一顆橘色指示燈、一顆按鈕以及四片晶片插在模組上（標示 A B C D）。
+你需要依照七段顯示器的符號判斷目前為哪一組題目。
+接著將四塊晶片拔起後，依照以下敘述及題目要求排列並插入模組。
+最後按下按鈕確認。
+
+\vspace{1em}
+\textbf{Hint：}如果不好插，試著先把晶片上面的三隻接腳對準，再和下面的兩隻接腳一起插入。
+
+\begin{itemize}
+  \item \indicatorlights{1}{0} 或 \indicatorlights{0}{1}：將晶片排列後由左至右依序插入。
+  \item \indicatorlights{0}{0} 或 \indicatorlights{1}{1}：將晶片排列後由右至左依序插入。
+\end{itemize}
+
+\vspace{1em}
+
+若按下按鈕後有以下狀況將\textbf{觸發機關}：
+\begin{itemize}
+  \item 有子板\textbf{未插入}，橘色指示燈會常亮。
+  \item 有子板\textbf{位置錯誤}，橘色指示燈不會亮。
+\end{itemize}
+
+橘色指示燈為參考用。並非絕對正確。
+
+\newpage
+
+\input{\tabledir tros.tex}
+
+% \newpage
+
+% \moduleExplanation{資料排序}
+
+% \vspace{1em}
+
+\end{document}

@@ -1,0 +1,55 @@
+% !TEX program = xelatex
+\documentclass{article}
+\usepackage{circuitikz}
+\IfFileExists{manual/style/preamble.tex}{%
+  \def\manualroot{manual}%
+  \def\assetdir{assets/}%
+}{%
+  \def\manualroot{../manual}%
+  \def\assetdir{}%
+}
+\newcommand{\imgdir}{\manualroot/img/}
+\newcommand{\tabledir}{\manualroot/table/}
+\newcommand{\styledir}{\manualroot/style/}
+\input{\manualroot/style/preamble.tex}
+\input{\manualroot/style/commands.tex}
+\geometry{paperwidth=12in,paperheight=8in,margin=0in}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\newcommand{\previewpage}[1]{%
+  \vspace*{\fill}%
+  \begin{center}%
+    #1%
+  \end{center}%
+  \vspace*{\fill}%
+}
+\previewpage{\resizebox{10in}{!}{\input{\imgdir bomb.tex}}}
+\newpage
+% Match manual/main.tex: Folour [scale=1.3, y-offset=-0.1cm], grid (0,0).
+\def\modulePreviewYOffset{-0.1cm}
+\previewpage{\resizebox{10in}{!}{\modulepreview[1.3]{0}{1.8}}}
+\newpage
+% Standalone mainboard crop; omit the module-status LED.
+\begingroup
+\renewcommand{\modulePreviewStatusLight}{}
+\def\modulePreviewYOffset{0cm}
+\previewpage{\resizebox{10in}{!}{\modulepreview[1]{1.8}{1.8}}}
+\endgroup
+\newpage
+% Match manual/main.tex: Bycr/Caesar [scale=1.3, y-offset=-0.1cm], grid (2,0).
+\def\modulePreviewYOffset{-0.1cm}
+\previewpage{\resizebox{10in}{!}{\modulepreview[1.3]{3.6}{1.8}}}
+\newpage
+% Match manual/main.tex: Trislator [scale=1.5, y-offset=0cm], grid (0,1).
+\def\modulePreviewYOffset{0cm}
+\previewpage{\resizebox{10in}{!}{\modulepreview[1.5]{0}{0}}}
+\newpage
+% Match manual/main.tex: Resonance [scale=1.2, y-offset=0cm], grid (1,1).
+\def\modulePreviewYOffset{0cm}
+\previewpage{\resizebox{10in}{!}{\modulepreview[1.2]{1.8}{0}}}
+\newpage
+% Match manual/main.tex: Tros defaults [scale=1, y-offset=0cm], grid (2,1).
+\def\modulePreviewYOffset{0cm}
+\previewpage{\resizebox{10in}{!}{\modulepreview[1]{3.6}{0}}}
+\end{document}

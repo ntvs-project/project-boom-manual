@@ -1,0 +1,120 @@
+% Frequency data row: number, f, L, C, R for indicators 00, 10, 01, 11, then X.
+% Pass each quantity as \tablequantity{value}{unit}.
+\newcommand{\frequencyTableRow}[9]{%
+  \rule[-0.6em]{0pt}{2em}#1 & #2 & % X column omitted
+  #3 & #4 & #5 & #6 & #7 & #8 \\ \hline
+}
+  \sisetup{mode=text}
+  \newcommand{\tablequantity}[2]{\num[mode=math]{#1}\,\unit[text-font-command=\unittextfont]{#2}}
+  \renewcommand{\arraystretch}{1.6}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabularx}{1.35\textwidth}{|
+    >{\centering\arraybackslash}X|
+    *{7}{>{\raggedleft\arraybackslash}X|}
+    }
+    \hline
+    \multicolumn{1}{|c|}{\rule[-0.6em]{0pt}{2em}\multirow{2}{*}{\#}} & \multicolumn{1}{c|}{\multirow{2}{*}{$f$}} & \multicolumn{1}{c|}{\multirow{2}{*}{$L$}} & \multicolumn{1}{c|}{\multirow{2}{*}{$C$}} & \multicolumn{4}{c|}{$R$}
+    \\ \cline{5-8}
+    \rule[-0.6em]{0pt}{2em} & & & & \multicolumn{1}{c|}{\indicatorlights{0}{0}} & \multicolumn{1}{c|}{\indicatorlights{1}{0}} & \multicolumn{1}{c|}{\indicatorlights{0}{1}} & \multicolumn{1}{c|}{\indicatorlights{1}{1}}
+    \\ \hline
+    \frequencyTableRow{1}
+      {\tablequantity{5.03}{\kilo\hertz}}
+      {\tablequantity{1.1}{\milli\henry}}
+      {\tablequantity{910}{\nano\farad}}
+      {\tablequantity{6.8}{\kilo\ohm}}
+      {\tablequantity{27}{\ohm}}
+      {\tablequantity{220}{\ohm}}
+      {\tablequantity{3.3}{\ohm}}
+      {\tablequantity{34.77}{\ohm}}
+
+    \frequencyTableRow{2}
+      {\tablequantity{11}{\kilo\hertz}}
+      {\tablequantity{374}{\micro\henry}}
+      {\tablequantity{560}{\nano\farad}}
+      {\tablequantity{4.7}{\kilo\ohm}}
+      {\tablequantity{5.6}{\ohm}}
+      {\tablequantity{100}{\ohm}}
+      {\tablequantity{47}{\ohm}}
+      {\tablequantity{25.84}{\ohm}}
+
+    \frequencyTableRow{3}
+      {\tablequantity{15}{\kilo\hertz}}
+      {\tablequantity{86.6}{\micro\henry}}
+      {\tablequantity{1.3}{\micro\farad}}
+      {\tablequantity{1}{\ohm}}
+      {\tablequantity{680}{\ohm}}
+      {\tablequantity{3.3}{\kilo\ohm}}
+      {\tablequantity{15}{\ohm}}
+      {\tablequantity{8.16}{\ohm}}
+
+    \frequencyTableRow{4}
+      {\tablequantity{16}{\kilo\hertz}}
+      {\tablequantity{30}{\micro\henry}}
+      {\tablequantity{3.3}{\micro\farad}}
+      {\tablequantity{470}{\ohm}}
+      {\tablequantity{68}{\ohm}}
+      {\tablequantity{1.5}{\ohm}}
+      {\tablequantity{3.9}{\kilo\ohm}}
+      {\tablequantity{3.02}{\ohm}}
+
+    \frequencyTableRow{5}
+      {\tablequantity{19.3}{\kilo\hertz}}
+      {\tablequantity{10}{\milli\henry}}
+      {\tablequantity{6.8}{\nano\farad}}
+      {\tablequantity{2.2}{\kilo\ohm}}
+      {\tablequantity{390}{\ohm}}
+      {\tablequantity{56}{\ohm}}
+      {\tablequantity{6.8}{\ohm}}
+      {\tablequantity{1212.68}{\ohm}}
+
+    \frequencyTableRow{6}
+      {\tablequantity{22}{\kilo\hertz}}
+      {\tablequantity{523}{\micro\henry}}
+      {\tablequantity{100}{\nano\farad}}
+      {\tablequantity{7.5}{\ohm}}
+      {\tablequantity{330}{\ohm}}
+      {\tablequantity{10}{\ohm}}
+      {\tablequantity{10}{\kilo\ohm}}
+      {\tablequantity{72.32}{\ohm}}
+
+    \frequencyTableRow{7}
+      {\tablequantity{43}{\kilo\hertz}}
+      {\tablequantity{22.1}{\micro\henry}}
+      {\tablequantity{620}{\nano\farad}}
+      {\tablequantity{4.7}{\ohm}}
+      {\tablequantity{150}{\ohm}}
+      {\tablequantity{22}{\ohm}}
+      {\tablequantity{1.5}{\kilo\ohm}}
+      {\tablequantity{5.97}{\ohm}}
+
+    \frequencyTableRow{8}
+      {\tablequantity{50.3}{\kilo\hertz}}
+      {\tablequantity{9.1}{\milli\henry}}
+      {\tablequantity{1.1}{\nano\farad}}
+      {\tablequantity{2.2}{\ohm}}
+      {\tablequantity{12}{\ohm}}
+      {\tablequantity{5.6}{\kilo\ohm}}
+      {\tablequantity{270}{\ohm}}
+      {\tablequantity{2876.23}{\ohm}}
+
+    \frequencyTableRow{9}
+      {\tablequantity{51}{\kilo\hertz}}
+      {\tablequantity{1.07}{\milli\henry}}
+      {\tablequantity{9.1}{\nano\farad}}
+      {\tablequantity{1}{\kilo\ohm}}
+      {\tablequantity{33}{\ohm}}
+      {\tablequantity{120}{\ohm}}
+      {\tablequantity{8.2}{\ohm}}
+      {\tablequantity{342.90}{\ohm}}
+
+    \frequencyTableRow{10}
+      {\tablequantity{91}{\kilo\hertz}}
+      {\tablequantity{30}{\micro\henry}}
+      {\tablequantity{102}{\nano\farad}}
+      {\tablequantity{18}{\ohm}}
+      {\tablequantity{820}{\ohm}}
+      {\tablequantity{1.2}{\kilo\ohm}}
+      {\tablequantity{9.1}{\ohm}}
+      {\tablequantity{17.15}{\ohm}}
+
+  \end{tabularx}

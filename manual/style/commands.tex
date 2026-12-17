@@ -1,0 +1,200 @@
+% =======================================================================
+% Reusable manual components
+% =======================================================================
+\newcommand{\modulestatuslight}[2]{%
+  \fill[green!50!black!50!white] (#1,#2) circle (0.11);
+}
+
+\newcommand{\modulePreviewStatusLight}{%
+  \fill[green!50!black!50!white] (0.6,3.0) circle (0.19);
+}
+
+\newcommand{\modulepreview}[3][1]{%
+\begin{tikzpicture}[x=0.52cm,y=0.52cm]
+  \begin{scope}
+    \clip (0,0) rectangle (5.4,3.6);
+    \def\modulePreviewY{1.8}%
+    \ifdim#1pt=1pt\else
+      \def\modulePreviewY{1.95}%
+    \fi
+  \node[inner sep=0pt, yshift=\modulePreviewYOffset] at (2.7,\modulePreviewY) {%
+    \scalebox{#1}{%
+    \resizebox{!}{1.65cm}{%
+      \begin{tikzpicture}[x=1.2cm,y=1.2cm]
+        \path[use as bounding box] (0,0) rectangle (1.8,1.8);
+        \begin{pgfinterruptboundingbox}
+          \clip (0,0) rectangle (1.8,1.8);
+          \begin{scope}[shift={(-#2,-#3)}]
+            \renewcommand{\modulestatuslight}[2]{}%
+            \input{\imgdir bomb_components.tex}
+          \end{scope}
+        \end{pgfinterruptboundingbox}
+      \end{tikzpicture}%
+    }%
+    }%
+  };
+  \end{scope}
+  \modulePreviewStatusLight
+  \draw[rounded corners=4pt, line width=1.1pt] (0,0) rectangle (5.4,3.6);
+\end{tikzpicture}%
+}
+
+\newcommand{\modulegrid}[4]{%
+\noindent\makebox[0pt][l]{%
+  \makebox[\textwidth][r]{%
+    \raisebox{0.16em}[0pt][0pt]{%
+      \modulepreview[\modulePreviewScale]{#1}{#4}%
+      % \hspace{0.18cm}%
+      % \begin{tikzpicture}[x=0.52cm,y=0.52cm]
+      %   \draw[rounded corners=4pt, line width=1.1pt] (0,0) rectangle (5.4,3.6);
+      %   \draw[line width=0.8pt] (1.8,0) -- (1.8,3.6);
+      %   \draw[line width=0.8pt] (3.6,0) -- (3.6,3.6);
+      %   \draw[line width=0.8pt] (0,1.8) -- (5.4,1.8);
+      %   \draw[rounded corners=3pt, line width=2.2pt] (#1,#2) rectangle (#3,#4);
+      %   \node[font=\normalsize] at ({(#1+#3)/2},{(#2+#4)/2}) {$\star$};
+      % \end{tikzpicture}
+    }%
+  }%
+}%
+}
+
+% Optional arguments: anchor, preview scale, then preview vertical offset.
+\NewDocumentCommand{\moduleTitle}{O{} O{1} O{0cm} m m m}{
+  \phantomsection
+  \if\relax\detokenize{#1}\relax\else
+    \hypertarget{#1}{}%
+  \fi
+  \addcontentsline{toc}{section}{【#4】}
+  \markright{#4}
+  \section*{%
+    \sffamily\bfseries
+    \raisebox{-0.55em}[0pt][0pt]{%
+      \hyperlink{manual-toc}{\textcolor{black}{【#4】}}%
+    }%
+  }
+  \begingroup
+  \def\modulePreviewScale{#2}%
+  \def\modulePreviewYOffset{#3}%
+  \modulegrid{\fpeval{1.8*#5}}{\fpeval{3.6-1.8*#6}}{\fpeval{1.8*(#5+1)}}{\fpeval{3.6-1.8*(#6+1)}}
+  \endgroup
+  \hfill\par
+  \centerline{\color{black}\rule{1.1\textwidth}{0.5pt}}
+  \hspace{1em}
+}
+
+\NewDocumentCommand{\moduleExplanation}{m}{
+  \markright{#1}
+  \subsection*{\sffamily\bfseries 【#1】說明}
+  \hfill\par
+  \centerline{\color{black}\rule{1.1\textwidth}{0.5pt}}
+  % \hspace{1em}
+}
+
+\newcommand{\indicatorlights}[2]{%
+  \tikz[baseline=-0.6ex, every node/.style={circle, draw, line width=0.4pt, minimum size=0.50cm, inner sep=0pt, font=\normalfont\tiny}]{%
+    \def\yellowfill{white}%
+    \def\bluefill{white}%
+    \def\bluetext{black}%
+    \ifnum#1=1\relax
+      \def\yellowfill{softyellow}%
+    \fi
+    \ifnum#2=1\relax
+      \def\bluefill{softblue}%
+      \def\bluetext{white}%
+    \fi
+    \node[fill=\yellowfill] at (0,0) {Y};
+    \node[fill=\bluefill, text=\bluetext] at (0.60,0) {B};
+  }%
+}
+
+% Inline keyboard keycap, e.g. \keyboardKey{A}.
+\newcommand{\keyboardKey}[1]{%
+  \tikz[baseline={([yshift=-0ex]keycap.base)}]{%
+    \def\keylabel{#1}%
+    \def\hashkey{\#}%
+    \def\keycaptext{#1}%
+    % Give symbol keys the same baseline as letter keys.
+    \ifx\keylabel\hashkey\def\keycaptext{\phantom{A}}\fi
+    \node[draw, rounded corners=2pt, line width=0.6pt,
+      minimum size=0.5cm, inner sep=0pt,
+      font=\normalfont\sffamily\small\bfseries] (keycap) {\vphantom{A}\smash{\keycaptext}};%
+    \ifx\keylabel\hashkey
+      \node[inner sep=0pt, font=\normalfont\sffamily\scriptsize\bfseries]
+        at (keycap.center) {\#};%
+    \fi
+  }%
+}
+
+\newcommand{\knob}[1]{%
+  \tikz[baseline=-0.6ex]{%
+    \node[circle, draw, fill=white, line width=0.6pt, minimum size=0.60cm, inner sep=1pt, font=\normalfont\scriptsize] (knobface) at (0,0) {#1};
+    \draw[line width=0.8pt, line cap=round] ([yshift=-0.6pt]knobface.north) -- ([yshift=-0.13cm]knobface.north);
+  }%
+}
+
+\newcommand{\answerSquare}{%
+  \tikz[baseline=0pt]{%
+    \draw[line width=0.4pt, rounded corners=1.5pt] (0,0) rectangle (0.8em,0.8em);
+  }%
+}
+
+% Seven segments: a=top, b=upper right, c=lower right, d=bottom,
+% e=lower left, f=upper left, g=middle. Each argument: 1=on, 0=off.
+\newcommand{\sevenseg}[7]{%
+  \begin{tikzpicture}[x=0.7em,y=0.7em,baseline=-0.3ex]
+    \path[use as bounding box] (-0.1,-0.1) rectangle (1.1,2.1);
+    \foreach \state/\sx/\sy/\ex/\ey in {
+      #1/0.18/2/0.82/2,
+      #2/1/1.82/1/1.18,
+      #3/1/0.82/1/0.18,
+      #4/0.18/0/0.82/0,
+      #5/0/0.82/0/0.18,
+      #6/0/1.82/0/1.18,
+      #7/0.18/1/0.82/1
+    } {
+      \ifnum\state=1\relax
+        \draw[black,line width=0.12em,line cap=round]
+          (\sx,\sy) -- (\ex,\ey);
+      \else
+        \draw[gray!10,line width=0.12em,line cap=round]
+          (\sx,\sy) -- (\ex,\ey);
+      \fi
+    }
+  \end{tikzpicture}%
+}
+
+% Four evenly spaced options for a question set.
+\newcommand{\questionOptionsTwoRows}[4]{%
+  \makebox[0.5\linewidth][l]{(A) #1}%
+  \makebox[0.5\linewidth][l]{(B) #2}\par
+  \makebox[0.5\linewidth][l]{(C) #3}%
+  \makebox[0.5\linewidth][l]{(D) #4}%
+}
+
+\newcommand{\questionOptions}[4]{%
+  \makebox[0.25\linewidth][l]{(A) #1}%
+  \makebox[0.25\linewidth][l]{(B) #2}%
+  \makebox[0.25\linewidth][l]{(C) #3}%
+  \makebox[0.25\linewidth][l]{(D) #4}%
+}
+
+% A row in the question table: seven segment switches, question, options.
+% Use the same a--g order as \sevenseg; pass \questionOptions as argument 9.
+\newcommand{\questionSet}[9]{%
+  \raisebox{-0.2em}[\height][\depth]{\resizebox{!}{1.8\baselineskip}{\sevenseg{#1}{#2}{#3}{#4}{#5}{#6}{#7}}} &
+  #8\newline
+  #9\tabularnewline
+}
+
+\newcommand{\manualInfoBox}[2]{%
+  \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}m{0.24\textwidth}|X|}
+    \hline
+    #1 &
+    \begin{minipage}[c]{\linewidth}
+      \vspace*{0.5em}
+      #2\par
+      \vspace*{0.5em}
+    \end{minipage} \\
+    \hline
+  \end{tabularx}%
+}

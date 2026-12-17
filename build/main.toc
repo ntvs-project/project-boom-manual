@@ -1,0 +1,8 @@
+\contentsline {section}{炸彈組成}{1}{section*.1}%
+\vspace {0.6em}
+\contentsline {section}{【四色按鈕】}{2}{section*.8}%
+\contentsline {section}{【格雷密碼】}{3}{section*.11}%
+\contentsline {section}{【凱撒密碼】}{4}{section*.13}%
+\contentsline {section}{【三角翻譯】}{6}{section*.19}%
+\contentsline {section}{【頻率調變】}{8}{section*.24}%
+\contentsline {section}{【資料排序】}{11}{section*.31}%

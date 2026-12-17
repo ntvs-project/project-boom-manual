@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=stealth, scale=0.95]
+  \node[draw, rounded corners, fill=green!8, minimum width=5.6cm, minimum height=2.6cm] (ok) at (0,0) {};
+  \node[font=\bfseries] at (0,0.9) {拆彈成功};
+  \node at (0,0.2) {所有綠色指示燈亮起};
+  \foreach \x in {-1.4,-0.7,0,0.7,1.4} {
+    \fill[green!70!black] (\x,-0.6) circle (0.16);
+  }
+
+  \node[draw, rounded corners, fill=red!8, minimum width=5.6cm, minimum height=2.6cm] (fail) at (7.0,0) {};
+  \node[font=\bfseries] at (7.0,0.9) {拆彈失敗};
+  \node at (7.0,0.2) {所有紅色指示燈亮起};
+  \foreach \x in {6.3,7.0,7.7} {
+    \fill[red!75!black] (\x,-0.6) circle (0.16);
+  }
+\end{tikzpicture}
