@@ -4,5 +4,4 @@
 \contentsline {section}{【格雷密碼】}{3}{section*.11}%
 \contentsline {section}{【凱撒密碼】}{4}{section*.13}%
 \contentsline {section}{【三角翻譯】}{6}{section*.19}%
-\contentsline {section}{【頻率調變】}{8}{section*.24}%
-\contentsline {section}{【資料排序】}{11}{section*.31}%
+\contentsline {section}{【資料排序】}{8}{section*.24}%

@@ -291,7 +291,7 @@
 
 \begin{center}
 \manualInfoBox
-  {\shortstack{\textbf{凱薩密碼}\\\textbf{解碼教學}}}
+  {\shortstack{\textbf{凱撒密碼}\\\textbf{解碼教學}}}
   {%
     從收到的字母出發，向指定方向移動相應的格數，即可得到明文。
 
@@ -332,12 +332,12 @@
 現今，摩斯電碼仍是業餘無線電的一種通訊方式。
 由於所需設備簡單，即使訊號微弱或傳播條件不佳，也能用來傳遞訊息，因此無線電愛好者至今仍以它聯絡。
 
-\subsection*{凱薩密碼}
+\subsection*{凱撒密碼}
 
-凱薩密碼是一種古代使用的\textbf{替換式加密}方式。
+凱撒密碼是一種古代使用的\textbf{替換式加密}方式。
 其原理是將明文中的每個英文字母，按照固定的位移量替換成另一個字母。
 使用者之間需要使用相應的\textbf{位移量}解碼，即可將密文解碼成明文。
-但由於凱薩密碼太容易被破解，於是現代幾乎不再使用於重要資訊上。
+但由於凱撒密碼太容易被破解，於是現代幾乎不再使用於重要資訊上。
 
 % -----------------------------------------------------------------------------
 % Trislation
@@ -358,7 +358,7 @@
 
 \vspace{0.5em}
 
-一共有 \textbf{3} 組題目。 \\
+% 一共有 \textbf{3} 組題目。 \\
 若按下 \keyboardKey{\#} 送出後輸入的答案有錯誤將\textbf{觸發機關}。 \\
 若在不對的時機按下 \keyboardKey{A}\,\keyboardKey{B}\,\keyboardKey{C}\,\keyboardKey{D} 將\textbf{觸發機關}。 \\
 若在不對的時機按下 \keyboardKey{0}\,\~{}\,\keyboardKey{9} 將\textbf{觸發機關}。
@@ -370,14 +370,24 @@
 
 \noindent\input{\tabledir trislator.tex}
 
+% \newpage
+\vspace{1em}
+
+\noindent\input{\tabledir 7seg.tex}
+
+\vspace{1em}
+
+\noindent\input{\tabledir vocab.tex}
+
 \newpage
 
 \moduleExplanation{三角翻譯}
 
 \subsection*{三角函數}
 
-三角函數是數學中用來描述角度與三角形各邊之間關係的概念，最早用於三角形的計算。
-最基本的三種三角函數為\textbf{正弦} $\sin$、\textbf{餘弦} $\cos$ 和\textbf{正切} $\tan$。
+三角函數是數學中用來描述角度與直角三角形邊長比之間關係的概念，最早用於三角形的計算。
+三角函數分為正函數及餘函數，每種正函數都和一個餘函數對應。
+常見的六種三角函數為\textbf{正弦} $\sin$、\textbf{餘弦} $\cos$、\textbf{正切} $\tan$、\textbf{餘切} $\cot$、\textbf{正割} $\sec$、\textbf{餘割} $\csc$。
 三角函數不只可以用來計算三角形的邊長和角度，也廣泛應用於物理、電學以及建築等領域。
 
 \begin{enumerate}
@@ -390,11 +400,10 @@
 \begin{itemize}
   \item \textbf{同界角：}角度相差 $360^\circ k$（$k$ 為整數）時，三角函數值及正負號皆相同。\\
   例如，$\sin731^\circ=\sin11^\circ$。
-  \item \textbf{餘角關係：}$\cos\theta=\sin(90^\circ-\theta)$；$\cot\theta=\tan(90^\circ-\theta)$；$\csc\theta=\sec(90^\circ-\theta)$。\\
-  例如，$\cos87^\circ=\sin3^\circ$。
-  \item \textbf{誘導公式：}\textbf{同界角：}角度相差 $90^\circ k$（$k$ 為奇數）時，三角函數值相同。\\ 但正負號需利用基準角與象限判斷。\\
+  \item \textbf{誘導公式：}對於形如 $90^\circ k \pm \theta$（$k$ 為整數）的角，若 $k$ 為奇數，函數名變為餘函數；若 $k$ 為偶數，函數名不變。
+  正負號則將 $\theta$ 視為銳角，依原函數在原角度所在象限的符號決定。
+  口訣是：「奇變偶不變，符號看象限」。\\
   例如，$-\cos108^\circ=\sin18^\circ$。
-
 \end{itemize}
 
 \subsection*{英文字彙}
@@ -413,6 +422,8 @@
 % -----------------------------------------------------------------------------
 % Resonance
 % -----------------------------------------------------------------------------
+\iffalse
+
 \newpage
 
 \moduleTitle[][1.2]{頻率調變}{1}{1}
@@ -525,6 +536,7 @@ RLC諧振電路是包含一個電阻 \textbf{R} 、 一個電感 \textbf{L} 和�
         串聯 RLC 電路的阻抗為 $Z=R+j(X_L-X_C)$。 \\
         諧振時因 $X_L-X_C=0$，所以 $Z=R$。
 \end{itemize}
+\fi
 
 % -----------------------------------------------------------------------------
 % Tros

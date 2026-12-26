@@ -1,9 +1,9 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.12.10)  18 DEC 2026 02:06
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.12.25)  26 DEC 2026 09:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**main.tex
-(./main.tex
+**./manual/main.tex
+(./manual/main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
 (/usr/share/texmf-dist/tex/latex/base/fix-cm.sty
@@ -648,7 +648,8 @@ fpu.code.tex
 )
 (/usr/share/texmf-dist/tex/generic/circuitikz/pgfcirccurrent.tex)
 (/usr/share/texmf-dist/tex/generic/circuitikz/pgfcircflow.tex))
-(./style/preamble.tex (/usr/share/texmf-dist/tex/latex/geometry/geometry.sty
+(./manual/style/preamble.tex
+(/usr/share/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
 
 (/usr/share/texmf-dist/tex/generic/iftex/ifvtex.sty
@@ -893,22 +894,22 @@ Package fontspec Info:
 Package fontspec Info: 
 (fontspec)             Font family 'jf-openhuninn-1.1.ttf(0)' created for font
 (fontspec)             'jf-openhuninn-1.1.ttf' with options
-(fontspec)             [Script={CJK},Path={../assets/../},BoldFeatures={FakeBol
-d=3.5},ItalicFeatures={FakeSlant=0.2},BoldFont={jf-openhuninn-1.1.ttf},ItalicFo
-nt={jf-openhuninn-1.1.ttf}].
+(fontspec)             [Script={CJK},Path={assets/../},BoldFeatures={FakeBold=3
+.5},ItalicFeatures={FakeSlant=0.2},BoldFont={jf-openhuninn-1.1.ttf},ItalicFont=
+{jf-openhuninn-1.1.ttf}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->"[../assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;
-language=dflt;"
+(fontspec)             <->"[assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;lan
+guage=dflt;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->"[../assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;
-language=dflt;embolden=3.5;"
+(fontspec)             <->"[assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;lan
+guage=dflt;embolden=3.5;"
 (fontspec)             - 'italic' (m/it) with NFSS spec.:
-(fontspec)             <->"[../assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;
-language=dflt;slant=0.2;"
+(fontspec)             <->"[assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;lan
+guage=dflt;slant=0.2;"
 
 
 (/usr/share/texmf-dist/tex/latex/tools/tabularx.sty
@@ -1246,11 +1247,11 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \mathdisplay@stack=\toks42
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
-)) (./style/commands.tex)
+))
+(./manual/style/commands.tex)
 Package translations Info: No language package found. I am going to use `englis
 h' as default language. on input line 27.
-
-(../build//main.aux)
+ (./build//main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 27.
@@ -1317,17 +1318,17 @@ nslations-basic-dictionary')
 Package translations Info: loading dictionary `translations-basic-dictionary' f
 or `english'. on input line 27.
 Package hyperref Info: Link coloring ON on input line 27.
- (../build//main.out) (../build//main.out)
+ (./build//main.out) (./build//main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
 Package hyperref Info: Option `pageanchor' set `false' on input line 35.
-File: ../assets/logo_colourful.png Graphic file (type bmp)
-<../assets/logo_colourful.png>
+File: assets/logo_colourful.png Graphic file (type bmp)
+<assets/logo_colourful.png>
  [1
 
 ]
-(./style/page_style.tex)
+(./manual/style/page_style.tex)
 Package hyperref Info: Option `pageanchor' set `true' on input line 63.
  [1]
 
@@ -1337,7 +1338,7 @@ Package fontspec Info:
 (fontspec)             it is okay then ignore this warning. Otherwise a
 (fontspec)             different font should be chosen.
 
- (../build/main.toc
+ (./build/main.toc
 LaTeX Font Info:    Calculating math sizes for size <14> on input line 1.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
 .
@@ -1373,8 +1374,8 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- (./img/bomb.tex
-(./img/bomb_components.tex
+ (./manual/img/bomb.tex
+(./manual/img/bomb_components.tex
 
 Package fontspec Info: 
 (fontspec)             Could not resolve font "Noto Sans Mono CJK TC/I" (it
@@ -1395,10 +1396,11 @@ Package fontspec Info:
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"Noto Sans
 (fontspec)             Mono CJK TC/BI/OT:script=hani;language=dflt;"
 
-)) [2] (./img/indicators_zh.tex) [1]
-(./img/bomb_components.tex) (./table/folour.tex) [2] (./img/bomb_components.tex
-) (./img/b2g.tex) (./img/b2g.tex) (./img/b2g.tex) (./img/g2b.tex)
-(./img/g2b.tex) (./img/g2b.tex)
+)) [2] (./manual/img/indicators_zh.tex)
+[1] (./manual/img/bomb_components.tex) (./manual/table/folour.tex) [2]
+(./manual/img/bomb_components.tex) (./manual/img/b2g.tex) (./manual/img/b2g.tex
+) (./manual/img/b2g.tex) (./manual/img/g2b.tex) (./manual/img/g2b.tex)
+(./manual/img/g2b.tex)
 LaTeX Font Info:    Calculating math sizes for size <11.66676> on input line 24
 8.
 LaTeX Font Info:    External font `lmex10' loaded for size
@@ -1407,69 +1409,23 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8.16669> on input line 248.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5.83337> on input line 248.
- [3] (./img/bomb_components.tex)
-(./img/morse_tree.tex) (./img/morse_tree.tex) (./img/morse_tree.tex)
-(./img/caesar.tex) (./img/caesar.tex) (./img/caesar.tex) [4] [5]
-(./img/bomb_components.tex) (./table/trislator.tex) [6] [7]
-(./img/bomb_components.tex) [8] (./table/resonance.tex
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-Missing character: There is no µ (U+00B5) in font LMRoman10-Regular/OT:script=l
-atn;language=dflt;!
-)
-LaTeX Font Info:    Calculating math sizes for size <20.16> on input line 483.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <20.16> on input line 483.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.11194> on input line 483.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.08> on input line 483.
- [9] [10] (./img/bomb_components.tex) [11] (./table/tros.tex) [12]
-(../build/main.aux)
+ [3] (./manual/img/bomb_components.tex)
+(./manual/img/morse_tree.tex) (./manual/img/morse_tree.tex)
+(./manual/img/morse_tree.tex) (./manual/img/caesar.tex)
+(./manual/img/caesar.tex) (./manual/img/caesar.tex) [4] [5]
+(./manual/img/bomb_components.tex) (./manual/table/trislator.tex)
+(./manual/table/7seg.tex)
+Underfull \hbox (badness 10000) in paragraph at lines 42--377
+
+ []
+
+(./manual/table/vocab.tex)
+Underfull \hbox (badness 10000) in paragraph at lines 14--381
+
+ []
+
+[6] [7] (./manual/img/bomb_components.tex) [8] (./manual/table/tros.tex)
+[9] (./build/main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2022/08/05>
@@ -1480,15 +1436,15 @@ LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 1.28pt have occurred.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 72104AD8BE7F2DD1F5AB69E7A5156268;633.
+(rerunfilecheck)             Checksum: 7DFA4EF9F2D98A0A8ABB205D59A92A9D;540.
  ) 
 Here is how much of TeX's memory you used:
- 49846 strings out of 469749
- 1280673 string characters out of 5468889
- 2071077 words of memory out of 5000000
- 77799 multiletter control sequences out of 15000+600000
- 687774 words of font info for 187 fonts, out of 8000000 for 9000
+ 49083 strings out of 469749
+ 1255983 string characters out of 5468889
+ 2093125 words of memory out of 5000000
+ 77040 multiletter control sequences out of 15000+600000
+ 675834 words of font info for 169 fonts, out of 8000000 for 9000
  264 hyphenation exceptions out of 8191
- 117i,17n,121p,451b,1596s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 117i,17n,121p,460b,1596s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on ../build/main.pdf (15 pages).
+Output written on ./build/main.pdf (12 pages).
