@@ -340,44 +340,44 @@
 但由於凱撒密碼太容易被破解，於是現代幾乎不再使用於重要資訊上。
 
 % -----------------------------------------------------------------------------
-% Trislation
+% Trislator
 % -----------------------------------------------------------------------------
 \newpage
 
 \moduleTitle[][1.5]{三角翻譯}{0}{1}
 
 在本模組中，
-會有兩行七段顯示器，第一行顯示一題三角函數的題目; 第二行顯示等號，等號後面要輸入答案。
-玩家須根據表格找出正確答案，並用鍵盤輸入答案。確認無誤後按下 \keyboardKey{\#} 送出。
+有兩行七段顯示器，第一行用於顯示三角函數的題目; 第二行則顯示等號，供玩家輸入答案。
+七段顯示器可顯示的數字與字母及其對應方式如下表所示。
 
 \vspace{0.5em}
 
-若答案正確，第一行則會變成有空一格的英文單字。
-玩家須依照前後字母猜出正確的字母，並且用鍵盤上的 \keyboardKey{A}\,\keyboardKey{B}\,\keyboardKey{C}\,\keyboardKey{D} 輸入。
-確認無誤後按下 \keyboardKey{\#} 送出。
+玩家須根據以下的三角函數表格找出正確答案，並用鍵盤輸入答案。確認無誤後按下 \keyboardKey{\#} 送出。
+若答案正確，第一行將顯示一個缺少單一字母的英文字彙。
+玩家須依照前後字母推測缺少的字母，並且用鍵盤上的 \keyboardKey{A}\,\keyboardKey{B}\,\keyboardKey{C}\,\keyboardKey{D} 輸入。
+確認無誤後，按下 \keyboardKey{\#} 送出。
+七段顯示器可顯示的英文字彙及其對應方式如下表所示。
 
 \vspace{0.5em}
 
 % 一共有 \textbf{3} 組題目。 \\
 若按下 \keyboardKey{\#} 送出後輸入的答案有錯誤將\textbf{觸發機關}。 \\
-若在不對的時機按下 \keyboardKey{A}\,\keyboardKey{B}\,\keyboardKey{C}\,\keyboardKey{D} 將\textbf{觸發機關}。 \\
-若在不對的時機按下 \keyboardKey{0}\,\~{}\,\keyboardKey{9} 將\textbf{觸發機關}。
+若在不對的時機按下不適合的按鍵將\textbf{觸發機關}。
 
 \vspace*{1em}
 \textbf{Hint：}按下\ \keyboardKey{\raisebox{-0.4ex}{*}}\ 即可刪除目前的數字或字母。
 
 \vspace{1em}
 
-\noindent\input{\tabledir trislator.tex}
-
-% \newpage
-\vspace{1em}
-
-\noindent\input{\tabledir 7seg.tex}
+\noindent\input{\tabledir 7seg.tex}%
 
 \vspace{1em}
 
-\noindent\input{\tabledir vocab.tex}
+\noindent\input{\tabledir trislator.tex}%
+
+\vspace{1em}
+
+\noindent\input{\tabledir vocab.tex}%
 
 \newpage
 
@@ -550,9 +550,11 @@ RLC諧振電路是包含一個電阻 \textbf{R} 、 一個電感 \textbf{L} 和�
 你需要依照七段顯示器的符號判斷目前為哪一組題目。
 接著將四塊晶片拔起後，依照以下敘述及題目要求排列並插入模組。
 最後按下按鈕確認。
+若按下按鈕後，若有子板未插入或有子板位置錯誤將\textbf{觸發機關}：
 
 \vspace{1em}
-\textbf{Hint：}如果不好插，試著先把晶片上面的三隻接腳對準，再和下面的兩隻接腳一起插入。
+\textbf{Hint：}有子板未插入，橘色指示燈會常亮。
+% \textbf{Hint：}如果不好插，試著先把晶片上面的三隻接腳對準，再和下面的兩隻接腳一起插入。
 
 \begin{itemize}
   \item \indicatorlights{1}{0} 或 \indicatorlights{0}{1}：將晶片排列後由左至右依序插入。
@@ -561,13 +563,24 @@ RLC諧振電路是包含一個電阻 \textbf{R} 、 一個電感 \textbf{L} 和�
 
 \vspace{1em}
 
-若按下按鈕後有以下狀況將\textbf{觸發機關}：
-\begin{itemize}
-  \item 有子板\textbf{未插入}，橘色指示燈會常亮。
-  \item 有子板\textbf{位置錯誤}，橘色指示燈不會亮。
-\end{itemize}
+以下是一些你可能需要的提示：
 
-橘色指示燈為參考用。並非絕對正確。
+{\small
+\begin{itemize}[itemsep=5pt, parsep=0pt, topsep=5pt]
+  \item 滅火器的握把控制藥劑釋放，插梢則用於防止握把被誤壓。\\噴射時應對準燃燒物底部，而非火焰上方。
+  \item 先讓血循環整個身體，再把血裡面的氧氣補回來。每按 30 下就吹氣 2 次。
+  \item 媒介速度越快，單位空間越小，存的東西越暫時。
+  \item IDE 為早期並列介面，後由 SATA 取代；\\SAS 為 SCSI 的序列式後繼者，主要用於企業級設備。
+  \item 拿到指示後，要先理解指示，才能開始行動。最後就能取得結果。
+  \item \texttt{int} 是整數；\texttt{short} 是小小的整數；\texttt{char} 是以一個小字母；\texttt{double} 是大大的浮點數。
+  \item C++ 的運算元順序：括號；改變自身；算術計算；\\位元移位；比較大小；位元運算；邏輯運算；指派變數。
+  \item 越重要的中斷要先執行，單步中斷也蠻重要的。
+  \item USB 2.0 的電源與接地位於兩端，接點較長，使熱插拔時電源先接通；\\中間兩腳以差動方式傳輸資料。
+  \item 寫完程式後，要先把程式翻譯成電腦看得懂的樣子，再跟其他函式庫結合；\\使用者要使用時才放入記憶體。
+  \item 四位數二的補數各個位數的權重分別是 \texttt{-8 4 2 1}
+  \item \texttt{a} 的 ASCII 為 $97_{(10)}$。取陣列元素時，陣列名稱和索引也可以倒著寫。
+\end{itemize}
+}
 
 \newpage
 

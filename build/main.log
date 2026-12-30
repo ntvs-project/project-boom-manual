@@ -1,9 +1,9 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.12.25)  26 DEC 2026 09:10
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.12.25)  30 DEC 2026 20:16
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**./manual/main.tex
-(./manual/main.tex
+**main.tex
+(./main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
 (/usr/share/texmf-dist/tex/latex/base/fix-cm.sty
@@ -648,8 +648,7 @@ fpu.code.tex
 )
 (/usr/share/texmf-dist/tex/generic/circuitikz/pgfcirccurrent.tex)
 (/usr/share/texmf-dist/tex/generic/circuitikz/pgfcircflow.tex))
-(./manual/style/preamble.tex
-(/usr/share/texmf-dist/tex/latex/geometry/geometry.sty
+(./style/preamble.tex (/usr/share/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
 
 (/usr/share/texmf-dist/tex/generic/iftex/ifvtex.sty
@@ -894,22 +893,22 @@ Package fontspec Info:
 Package fontspec Info: 
 (fontspec)             Font family 'jf-openhuninn-1.1.ttf(0)' created for font
 (fontspec)             'jf-openhuninn-1.1.ttf' with options
-(fontspec)             [Script={CJK},Path={assets/../},BoldFeatures={FakeBold=3
-.5},ItalicFeatures={FakeSlant=0.2},BoldFont={jf-openhuninn-1.1.ttf},ItalicFont=
-{jf-openhuninn-1.1.ttf}].
+(fontspec)             [Script={CJK},Path={../assets/../},BoldFeatures={FakeBol
+d=3.5},ItalicFeatures={FakeSlant=0.2},BoldFont={jf-openhuninn-1.1.ttf},ItalicFo
+nt={jf-openhuninn-1.1.ttf}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->"[assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;lan
-guage=dflt;"
+(fontspec)             <->"[../assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;
+language=dflt;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->"[assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;lan
-guage=dflt;embolden=3.5;"
+(fontspec)             <->"[../assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;
+language=dflt;embolden=3.5;"
 (fontspec)             - 'italic' (m/it) with NFSS spec.:
-(fontspec)             <->"[assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;lan
-guage=dflt;slant=0.2;"
+(fontspec)             <->"[../assets/../jf-openhuninn-1.1.ttf]/OT:script=hani;
+language=dflt;slant=0.2;"
 
 
 (/usr/share/texmf-dist/tex/latex/tools/tabularx.sty
@@ -933,48 +932,57 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \TX@cols=\count336
 \TX@ftn=\toks35
 )
+(/usr/share/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip60
+\enit@outerparindent=\dimen325
+\enit@toks=\toks36
+\enit@inbox=\box69
+\enit@count@id=\count337
+\enitdp@description=\count338
+)
 (/usr/share/texmf-dist/tex/latex/multirow/multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
-\multirow@colwidth=\skip60
-\multirow@cntb=\count337
-\multirow@dima=\skip61
-\bigstrutjot=\dimen325
+\multirow@colwidth=\skip61
+\multirow@cntb=\count339
+\multirow@dima=\skip62
+\bigstrutjot=\dimen326
 )
 (/usr/share/texmf-dist/tex/latex/tools/longtable.sty
 Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
-\LTleft=\skip62
-\LTright=\skip63
-\LTpre=\skip64
-\LTpost=\skip65
-\LTchunksize=\count338
-\LTcapwidth=\dimen326
-\LT@head=\box69
-\LT@firsthead=\box70
-\LT@foot=\box71
-\LT@lastfoot=\box72
-\LT@gbox=\box73
-\LT@cols=\count339
-\LT@rows=\count340
-\c@LT@tables=\count341
-\c@LT@chunks=\count342
-\LT@p@ftn=\toks36
+\LTleft=\skip63
+\LTright=\skip64
+\LTpre=\skip65
+\LTpost=\skip66
+\LTchunksize=\count340
+\LTcapwidth=\dimen327
+\LT@head=\box70
+\LT@firsthead=\box71
+\LT@foot=\box72
+\LT@lastfoot=\box73
+\LT@gbox=\box74
+\LT@cols=\count341
+\LT@rows=\count342
+\c@LT@tables=\count343
+\c@LT@chunks=\count344
+\LT@p@ftn=\toks37
 )
 (/usr/share/texmf-dist/tex/latex/siunitx/siunitx.sty
 Package: siunitx 2025-07-09 v3.4.14 A comprehensive (SI) units package
-\l__siunitx_number_uncert_offset_int=\count343
-\l__siunitx_number_exponent_fixed_int=\count344
-\l__siunitx_number_min_decimal_int=\count345
-\l__siunitx_number_min_integer_int=\count346
-\l__siunitx_number_round_precision_int=\count347
-\l__siunitx_number_lower_threshold_int=\count348
-\l__siunitx_number_upper_threshold_int=\count349
-\l__siunitx_number_group_first_int=\count350
-\l__siunitx_number_group_size_int=\count351
-\l__siunitx_number_group_minimum_int=\count352
-\l__siunitx_angle_tmp_dim=\dimen327
-\l__siunitx_angle_marker_box=\box74
-\l__siunitx_angle_unit_box=\box75
-\l__siunitx_compound_count_int=\count353
+\l__siunitx_number_uncert_offset_int=\count345
+\l__siunitx_number_exponent_fixed_int=\count346
+\l__siunitx_number_min_decimal_int=\count347
+\l__siunitx_number_min_integer_int=\count348
+\l__siunitx_number_round_precision_int=\count349
+\l__siunitx_number_lower_threshold_int=\count350
+\l__siunitx_number_upper_threshold_int=\count351
+\l__siunitx_number_group_first_int=\count352
+\l__siunitx_number_group_size_int=\count353
+\l__siunitx_number_group_minimum_int=\count354
+\l__siunitx_angle_tmp_dim=\dimen328
+\l__siunitx_angle_marker_box=\box75
+\l__siunitx_angle_unit_box=\box76
+\l__siunitx_compound_count_int=\count355
 
 (/usr/share/texmf-dist/tex/latex/translations/translations.sty
 Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
@@ -982,7 +990,7 @@ Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
 
 (/usr/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count354
+\etb@tempcnta=\count356
 )
 (/usr/share/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
@@ -1003,22 +1011,22 @@ Package: amstext 2024/11/17 v2.01 AMS text
 
 (/usr/share/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
-\@emptytoks=\toks37
-\ex@=\dimen328
+\@emptytoks=\toks38
+\ex@=\dimen329
 ))
-\l__siunitx_table_tmp_box=\box76
-\l__siunitx_table_tmp_dim=\dimen329
-\l__siunitx_table_column_width_dim=\dimen330
-\l__siunitx_table_integer_box=\box77
-\l__siunitx_table_decimal_box=\box78
-\l__siunitx_table_uncert_box=\box79
-\l__siunitx_table_before_box=\box80
-\l__siunitx_table_after_box=\box81
-\l__siunitx_table_before_dim=\dimen331
-\l__siunitx_table_carry_dim=\dimen332
-\l__siunitx_unit_tmp_int=\count355
-\l__siunitx_unit_position_int=\count356
-\l__siunitx_unit_total_int=\count357
+\l__siunitx_table_tmp_box=\box77
+\l__siunitx_table_tmp_dim=\dimen330
+\l__siunitx_table_column_width_dim=\dimen331
+\l__siunitx_table_integer_box=\box78
+\l__siunitx_table_decimal_box=\box79
+\l__siunitx_table_uncert_box=\box80
+\l__siunitx_table_before_box=\box81
+\l__siunitx_table_after_box=\box82
+\l__siunitx_table_before_dim=\dimen332
+\l__siunitx_table_carry_dim=\dimen333
+\l__siunitx_unit_tmp_int=\count357
+\l__siunitx_unit_position_int=\count358
+\l__siunitx_unit_total_int=\count359
 )
 (/usr/share/texmf-dist/tex/latex/jknapltx/mathrsfs.sty
 Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
@@ -1027,39 +1035,39 @@ Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
 (/usr/share/texmf-dist/tex/latex/tocloft/tocloft.sty
 Package: tocloft 2017/08/31 v2.3i parameterised ToC, etc., typesetting
 Package tocloft Info: The document has section divisions on input line 51.
-\cftparskip=\skip66
-\cftbeforetoctitleskip=\skip67
-\cftaftertoctitleskip=\skip68
-\cftbeforepartskip=\skip69
-\cftpartnumwidth=\skip70
-\cftpartindent=\skip71
-\cftbeforesecskip=\skip72
-\cftsecindent=\skip73
-\cftsecnumwidth=\skip74
-\cftbeforesubsecskip=\skip75
-\cftsubsecindent=\skip76
-\cftsubsecnumwidth=\skip77
-\cftbeforesubsubsecskip=\skip78
-\cftsubsubsecindent=\skip79
-\cftsubsubsecnumwidth=\skip80
-\cftbeforeparaskip=\skip81
-\cftparaindent=\skip82
-\cftparanumwidth=\skip83
-\cftbeforesubparaskip=\skip84
-\cftsubparaindent=\skip85
-\cftsubparanumwidth=\skip86
-\cftbeforeloftitleskip=\skip87
-\cftafterloftitleskip=\skip88
-\cftbeforefigskip=\skip89
-\cftfigindent=\skip90
-\cftfignumwidth=\skip91
-\c@lofdepth=\count358
-\c@lotdepth=\count359
-\cftbeforelottitleskip=\skip92
-\cftafterlottitleskip=\skip93
-\cftbeforetabskip=\skip94
-\cfttabindent=\skip95
-\cfttabnumwidth=\skip96
+\cftparskip=\skip67
+\cftbeforetoctitleskip=\skip68
+\cftaftertoctitleskip=\skip69
+\cftbeforepartskip=\skip70
+\cftpartnumwidth=\skip71
+\cftpartindent=\skip72
+\cftbeforesecskip=\skip73
+\cftsecindent=\skip74
+\cftsecnumwidth=\skip75
+\cftbeforesubsecskip=\skip76
+\cftsubsecindent=\skip77
+\cftsubsecnumwidth=\skip78
+\cftbeforesubsubsecskip=\skip79
+\cftsubsubsecindent=\skip80
+\cftsubsubsecnumwidth=\skip81
+\cftbeforeparaskip=\skip82
+\cftparaindent=\skip83
+\cftparanumwidth=\skip84
+\cftbeforesubparaskip=\skip85
+\cftsubparaindent=\skip86
+\cftsubparanumwidth=\skip87
+\cftbeforeloftitleskip=\skip88
+\cftafterloftitleskip=\skip89
+\cftbeforefigskip=\skip90
+\cftfigindent=\skip91
+\cftfignumwidth=\skip92
+\c@lofdepth=\count360
+\c@lotdepth=\count361
+\cftbeforelottitleskip=\skip93
+\cftafterlottitleskip=\skip94
+\cftbeforetabskip=\skip95
+\cfttabindent=\skip96
+\cfttabnumwidth=\skip97
 )
 (/usr/share/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
@@ -1088,15 +1096,15 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 (/usr/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count360
+\c@section@level=\count362
 )
 (/usr/share/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen333
-\Hy@linkcounter=\count361
-\Hy@pagecounter=\count362
+\@linkdim=\dimen334
+\Hy@linkcounter=\count363
+\Hy@pagecounter=\count364
 
 (/usr/share/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
@@ -1104,7 +1112,7 @@ File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
 (/usr/share/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count363
+\Hy@SavedSpaceFactor=\count365
 
 (/usr/share/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
@@ -1118,14 +1126,14 @@ Package hyperref Info: Plain pages OFF on input line 4216.
 Package hyperref Info: Backreferencing OFF on input line 4221.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4468.
-\c@Hy@tempcnt=\count364
+\c@Hy@tempcnt=\count366
 
 (/usr/share/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4807.
-\XeTeXLinkMargin=\dimen334
+\XeTeXLinkMargin=\dimen335
 
 (/usr/share/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -1134,9 +1142,9 @@ Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count365
-\Field@Width=\dimen335
-\Fld@charsize=\dimen336
+\Fld@menulength=\count367
+\Field@Width=\dimen336
+\Fld@charsize=\dimen337
 Package hyperref Info: Hyper figures OFF on input line 6084.
 Package hyperref Info: Link nesting OFF on input line 6089.
 Package hyperref Info: Hyper index ON on input line 6092.
@@ -1144,19 +1152,19 @@ Package hyperref Info: backreferencing OFF on input line 6099.
 Package hyperref Info: Link coloring ON on input line 6102.
 Package hyperref Info: Link coloring with OCG OFF on input line 6109.
 Package hyperref Info: PDF/A mode OFF on input line 6114.
-\Hy@abspage=\count366
-\c@Item=\count367
-\c@Hfootnote=\count368
+\Hy@abspage=\count368
+\c@Item=\count369
+\c@Hfootnote=\count370
 )
 Package hyperref Info: Driver (autodetected): hxetex.
 
 (/usr/share/texmf-dist/tex/latex/hyperref/hxetex.def
 File: hxetex.def 2026-01-29 v7.01p Hyperref driver for XeTeX
-\pdfm@box=\box82
-\c@Hy@AnnotLevel=\count369
-\HyField@AnnotCount=\count370
-\Fld@listcount=\count371
-\c@bookmark@seq@number=\count372
+\pdfm@box=\box83
+\c@Hy@AnnotLevel=\count371
+\HyField@AnnotCount=\count372
+\Fld@listcount=\count373
+\c@bookmark@seq@number=\count374
 
 (/usr/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
@@ -1167,91 +1175,91 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 )
-\Hy@SectionHShift=\skip97
+\Hy@SectionHShift=\skip98
 )
 (/usr/share/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 
-\f@nch@headwidth=\skip98
-\f@nch@offset@elh=\skip99
-\f@nch@offset@erh=\skip100
-\f@nch@offset@olh=\skip101
-\f@nch@offset@orh=\skip102
-\f@nch@offset@elf=\skip103
-\f@nch@offset@erf=\skip104
-\f@nch@offset@olf=\skip105
-\f@nch@offset@orf=\skip106
-\f@nch@height=\skip107
-\f@nch@footalignment=\skip108
-\f@nch@widthL=\skip109
-\f@nch@widthC=\skip110
-\f@nch@widthR=\skip111
-\@temptokenb=\toks38
+\f@nch@headwidth=\skip99
+\f@nch@offset@elh=\skip100
+\f@nch@offset@erh=\skip101
+\f@nch@offset@olh=\skip102
+\f@nch@offset@orh=\skip103
+\f@nch@offset@elf=\skip104
+\f@nch@offset@erf=\skip105
+\f@nch@offset@olf=\skip106
+\f@nch@offset@orf=\skip107
+\f@nch@height=\skip108
+\f@nch@footalignment=\skip109
+\f@nch@widthL=\skip110
+\f@nch@widthC=\skip111
+\f@nch@widthR=\skip112
+\@temptokenb=\toks39
 )
 (/usr/share/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
-\@mathmargin=\skip112
+\@mathmargin=\skip113
 
 For additional information on amsmath, use the `?' option.
 (/usr/share/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen337
+\pmbraise@=\dimen338
 )
 (/usr/share/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count373
+\inf@bad=\count375
 LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count374
-\leftroot@=\count375
+\uproot@=\count376
+\leftroot@=\count377
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count376
-\DOTSCASE@=\count377
+\classnum@=\count378
+\DOTSCASE@=\count379
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
-\Mathstrutbox@=\box83
-\strutbox@=\box84
+\Mathstrutbox@=\box84
+\strutbox@=\box85
 LaTeX Info: Redefining \big on input line 721.
 LaTeX Info: Redefining \Big on input line 722.
 LaTeX Info: Redefining \bigg on input line 723.
 LaTeX Info: Redefining \Bigg on input line 724.
-\big@size=\dimen338
+\big@size=\dimen339
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count378
+\macc@depth=\count380
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count379
+\c@MaxMatrixCols=\count381
 \dotsspace@=\muskip18
-\c@parentequation=\count380
-\dspbrk@lvl=\count381
-\tag@help=\toks39
-\row@=\count382
-\column@=\count383
-\maxfields@=\count384
-\andhelp@=\toks40
-\eqnshift@=\dimen339
-\alignsep@=\dimen340
-\tagshift@=\dimen341
-\tagwidth@=\dimen342
-\totwidth@=\dimen343
-\lineht@=\dimen344
-\@envbody=\toks41
-\multlinegap=\skip113
-\multlinetaggap=\skip114
-\mathdisplay@stack=\toks42
+\c@parentequation=\count382
+\dspbrk@lvl=\count383
+\tag@help=\toks40
+\row@=\count384
+\column@=\count385
+\maxfields@=\count386
+\andhelp@=\toks41
+\eqnshift@=\dimen340
+\alignsep@=\dimen341
+\tagshift@=\dimen342
+\tagwidth@=\dimen343
+\totwidth@=\dimen344
+\lineht@=\dimen345
+\@envbody=\toks42
+\multlinegap=\skip114
+\multlinetaggap=\skip115
+\mathdisplay@stack=\toks43
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
-))
-(./manual/style/commands.tex)
+)) (./style/commands.tex)
 Package translations Info: No language package found. I am going to use `englis
 h' as default language. on input line 27.
- (./build//main.aux)
+
+(../build//main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 27.
@@ -1318,17 +1326,17 @@ nslations-basic-dictionary')
 Package translations Info: loading dictionary `translations-basic-dictionary' f
 or `english'. on input line 27.
 Package hyperref Info: Link coloring ON on input line 27.
- (./build//main.out) (./build//main.out)
+ (../build//main.out) (../build//main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
 Package hyperref Info: Option `pageanchor' set `false' on input line 35.
-File: assets/logo_colourful.png Graphic file (type bmp)
-<assets/logo_colourful.png>
+File: ../assets/logo_colourful.png Graphic file (type bmp)
+<../assets/logo_colourful.png>
  [1
 
 ]
-(./manual/style/page_style.tex)
+(./style/page_style.tex)
 Package hyperref Info: Option `pageanchor' set `true' on input line 63.
  [1]
 
@@ -1338,7 +1346,7 @@ Package fontspec Info:
 (fontspec)             it is okay then ignore this warning. Otherwise a
 (fontspec)             different font should be chosen.
 
- (./build/main.toc
+ (../build/main.toc
 LaTeX Font Info:    Calculating math sizes for size <14> on input line 1.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
 .
@@ -1374,8 +1382,8 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- (./manual/img/bomb.tex
-(./manual/img/bomb_components.tex
+ (./img/bomb.tex
+(./img/bomb_components.tex
 
 Package fontspec Info: 
 (fontspec)             Could not resolve font "Noto Sans Mono CJK TC/I" (it
@@ -1396,11 +1404,10 @@ Package fontspec Info:
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"Noto Sans
 (fontspec)             Mono CJK TC/BI/OT:script=hani;language=dflt;"
 
-)) [2] (./manual/img/indicators_zh.tex)
-[1] (./manual/img/bomb_components.tex) (./manual/table/folour.tex) [2]
-(./manual/img/bomb_components.tex) (./manual/img/b2g.tex) (./manual/img/b2g.tex
-) (./manual/img/b2g.tex) (./manual/img/g2b.tex) (./manual/img/g2b.tex)
-(./manual/img/g2b.tex)
+)) [2] (./img/indicators_zh.tex) [1]
+(./img/bomb_components.tex) (./table/folour.tex) [2] (./img/bomb_components.tex
+) (./img/b2g.tex) (./img/b2g.tex) (./img/b2g.tex) (./img/g2b.tex)
+(./img/g2b.tex) (./img/g2b.tex)
 LaTeX Font Info:    Calculating math sizes for size <11.66676> on input line 24
 8.
 LaTeX Font Info:    External font `lmex10' loaded for size
@@ -1409,23 +1416,25 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8.16669> on input line 248.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5.83337> on input line 248.
- [3] (./manual/img/bomb_components.tex)
-(./manual/img/morse_tree.tex) (./manual/img/morse_tree.tex)
-(./manual/img/morse_tree.tex) (./manual/img/caesar.tex)
-(./manual/img/caesar.tex) (./manual/img/caesar.tex) [4] [5]
-(./manual/img/bomb_components.tex) (./manual/table/trislator.tex)
-(./manual/table/7seg.tex)
-Underfull \hbox (badness 10000) in paragraph at lines 42--377
+ [3] (./img/bomb_components.tex)
+(./img/morse_tree.tex) (./img/morse_tree.tex) (./img/morse_tree.tex)
+(./img/caesar.tex) (./img/caesar.tex) (./img/caesar.tex) [4] [5]
+(./img/bomb_components.tex) (./table/7seg.tex) (./table/trislator.tex)
+(./table/vocab.tex) [6] [7] (./img/bomb_components.tex)
+LaTeX Font Info:    Calculating math sizes for size <12.775> on input line 581.
 
- []
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <12.775> on input line 581.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8.94244> on input line 581.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6.3875> on input line 581.
 
-(./manual/table/vocab.tex)
-Underfull \hbox (badness 10000) in paragraph at lines 14--381
 
- []
+LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <12.775> not available
+(Font)              size <12> substituted on input line 581.
 
-[6] [7] (./manual/img/bomb_components.tex) [8] (./manual/table/tros.tex)
-[9] (./build/main.aux)
+[8] (./table/tros.tex) [9] (../build/main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2022/08/05>
@@ -1439,12 +1448,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 7DFA4EF9F2D98A0A8ABB205D59A92A9D;540.
  ) 
 Here is how much of TeX's memory you used:
- 49083 strings out of 469749
- 1255983 string characters out of 5468889
- 2093125 words of memory out of 5000000
- 77040 multiletter control sequences out of 15000+600000
- 675834 words of font info for 169 fonts, out of 8000000 for 9000
+ 49488 strings out of 469749
+ 1265477 string characters out of 5468889
+ 2091721 words of memory out of 5000000
+ 77438 multiletter control sequences out of 15000+600000
+ 687562 words of font info for 184 fonts, out of 8000000 for 9000
  264 hyphenation exceptions out of 8191
- 117i,17n,121p,460b,1596s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 117i,17n,121p,451b,1596s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on ./build/main.pdf (12 pages).
+Output written on ../build/main.pdf (12 pages).
